@@ -13,36 +13,45 @@
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit}
-.app{max-width:720px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:0 max(16px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px,env(safe-area-inset-left))}
+.app{max-width:720px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
 .top{position:sticky;top:0;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 0 10px;z-index:3;display:flex;align-items:center;gap:12px}
 .top button{border:1px solid var(--line);background:var(--bg);border-radius:999px;min-width:44px;height:44px;cursor:pointer;font-size:20px}
 .top button:disabled{opacity:.3}
 .prog{flex:1;height:8px;background:var(--soft);border-radius:99px;overflow:hidden}
 .prog i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .25s}
 .count{font:600 14px Inter,sans-serif;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
-.q{padding:10px 0 6px}
+.q{padding:10px 0 2px}
 .q small{color:var(--mute);font-size:15px}
 .q h1{font:700 clamp(36px,10vw,60px)/1.02 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:2px 0 0}
+.hint{color:var(--mute);font-size:14px;margin:6px 0 0}
 .pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;padding:14px 0}
+.pal.metal{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px}
 .dot{aspect-ratio:1;border-radius:50%;border:1px solid rgba(0,0,0,.12);cursor:pointer;padding:0;position:relative;transition:transform .12s}
-.dot:hover{transform:scale(1.08)}
+.dot:hover{transform:scale(1.06)}
 .dot:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.dot.on{transform:scale(1.12);box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
-.name{min-height:24px;font-weight:600;color:var(--mute)}
-.skip{align-self:flex-start;border:0;background:none;color:var(--mute);text-decoration:underline;padding:12px 0;cursor:pointer;min-height:44px}
+.dot.on{transform:scale(1.08);box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
+.dot.on::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:18px;color:#fff;text-shadow:0 0 3px rgba(0,0,0,.7)}
+.mw{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:500;text-align:center}
+.mw .dot{width:100%}
+.picked{min-height:24px;font-weight:600;color:var(--mute);font-size:15px}
+.foot{position:sticky;bottom:0;background:var(--bg);display:flex;gap:10px;align-items:center;padding:12px 0 calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);margin-top:auto}
+.skip{border:0;background:none;color:var(--mute);text-decoration:underline;padding:12px 4px;cursor:pointer;min-height:48px}
+.next{margin-left:auto;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:14px 26px;font-weight:600;font-size:16px;cursor:pointer;min-height:52px}
+.next:disabled{opacity:.3;cursor:default}
 .screen{flex:1;display:flex;flex-direction:column}
 .hero{flex:1;display:flex;flex-direction:column;justify-content:center;padding:32px 0}
 .hero h1{font:700 clamp(44px,12vw,76px)/1 Fraunces,Georgia,serif;letter-spacing:-.025em;margin:0 0 14px}
-.hero p{font-size:18px;color:var(--mute);margin:0 0 26px;max-width:30ch}
+.hero p{font-size:18px;color:var(--mute);margin:0 0 26px;max-width:32ch}
 .stripe{display:flex;height:72px;border-radius:16px;overflow:hidden;margin:0 0 28px}
 .stripe span{flex:1}
 .big{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:16px 28px;font-weight:600;font-size:17px;cursor:pointer;min-height:54px;align-self:flex-start}
 .big.acc{background:var(--acc);color:#fff}
-.sum{list-style:none;padding:0;margin:8px 0 22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px 16px}
+.sum{list-style:none;padding:0;margin:8px 0 22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px 16px}
 .sum li{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
-.sum i{width:26px;height:26px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.12)}
-.sum span{flex:1}
-.sum b{font-weight:600}
+.sum .sw{display:flex;flex:none}
+.sum i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.12);margin-right:-6px}
+.sum span{flex:1;padding-left:8px}
+.sum b{font-weight:600;font-size:14px;text-align:right}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-bottom:28px}
 .ghost{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:14px 20px;cursor:pointer;min-height:54px;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
 #status{font-weight:600;width:100%}
@@ -58,7 +67,7 @@ button{font:inherit;color:inherit}
   <div class="hero">
     <div class="stripe" id="stripe"></div>
     <h1>Le jeu des couleurs</h1>
-    <p>Pour chaque objet, touche la couleur que tu choisirais. Une seule par objet, pas besoin de réfléchir longtemps : environ 2 minutes.</p>
+    <p>Pour chaque objet, touche les couleurs que tu choisirais. Une ou plusieurs, puis « Suivant ». Environ 2 minutes.</p>
     <button class="big" id="start" type="button">C'est parti</button>
   </div>
 </section>
@@ -69,10 +78,13 @@ button{font:inherit;color:inherit}
     <div class="prog"><i id="bar"></i></div>
     <span class="count" id="count"></span>
   </div>
-  <div class="q"><small>Quelle couleur pour…</small><h1 id="cat"></h1></div>
-  <div class="name" id="name" aria-live="polite"></div>
+  <div class="q"><small>Quelle couleur pour…</small><h1 id="cat"></h1><p class="hint">Tu peux en choisir plusieurs.</p></div>
   <div class="pal" id="pal" role="group" aria-label="Couleurs"></div>
-  <button class="skip" id="skip" type="button">Peu importe, question suivante</button>
+  <div class="picked" id="picked" aria-live="polite"></div>
+  <div class="foot">
+    <button class="skip" id="skip" type="button">Peu importe</button>
+    <button class="next" id="next" type="button" disabled>Suivant</button>
+  </div>
 </section>
 
 <section class="screen" id="end" hidden>
@@ -106,38 +118,68 @@ const COLORS=[
 ["Cream brillant","#f5f2e6"],["Cream","#e8e6da"],["Frost dégradé","#e3ebee",1],["Frost","#dfe3e5"],["Courtside Cream","#eae6d8"],["Cream dégradé","#f0e7d8",1],
 ["Resort Floral","#f0b98c"]
 ].map(([n,h,f])=>({n,h,bg:f?`linear-gradient(${h},#ffffff)`:h}));
-const CATS=["Ta maison","Ta voiture","Tes chaussettes","Ton sac à main","Tes chaussures","Ton stylo","Tes boucles d'oreilles","Tes sous-vêtements","Ta cuisine","Tes écouteurs","Ta valise","Tes draps","Ta tasse","Ta doudoune","Tes ongles","Ton mascara","Ton voyage idéal","Ta serviette de bain","Ta gourde","Ton bijou","Ton crayon","Ton pansement","Ton téléphone","Ta boîte à bijoux","Ton vélo","Ton pyjama","Ton canapé","Tes lunettes de soleil","Ton rouge à lèvres","Ton parapluie","Ton écharpe","Ton agenda","Ton plaid","Ta bougie","Ton tapis de yoga","Ta montre","Ton bouquet de fleurs","Tes vêtements"];
+const metal=(l,m,d)=>`linear-gradient(135deg,${l} 0%,${m} 35%,${d} 55%,${l} 75%,${m} 100%)`;
+const METALS=[
+["Or jaune","#d4af37",metal("#fff1b8","#d4af37","#9c7a1c")],
+["Or rose","#d99a85",metal("#ffe0d4","#d99a85","#a8604c")],
+["Or blanc","#e6e2d6",metal("#ffffff","#e6e2d6","#b8b2a2")],
+["Champagne","#e9d3a3",metal("#fff6e0","#e9d3a3","#b39a66")],
+["Vermeil","#c8963e",metal("#ffe3a8","#c8963e","#8c6424")],
+["Argent","#c0c0c0",metal("#ffffff","#c0c0c0","#8a8a8a")],
+["Platine","#e5e4e2",metal("#ffffff","#e5e4e2","#a9a8a6")],
+["Acier","#8a9097",metal("#d8dde2","#8a9097","#555b61")],
+["Cuivre","#b87333",metal("#f3c49a","#b87333","#7a4718")],
+["Bronze","#9c6b30",metal("#d9ad74","#9c6b30","#5e3f17")],
+["Laiton","#c9a74a",metal("#f2e1a2","#c9a74a","#8a6f25")],
+["Gunmetal","#4a4a4f",metal("#8d8d94","#4a4a4f","#26262a")],
+["Noir mat","#1c1c1c","#1c1c1c"],
+["Doré mat","#c2a25a","#c2a25a"]
+].map(([n,h,bg])=>({n,h,bg}));
+const JEWEL=new Set(["Tes boucles d'oreilles","Ton bijou","Ta montre","Ton collier","Ta bague"]);
+const CATS=["Ta maison","Ta voiture","Tes chaussettes","Ton sac à main","Tes chaussures","Ton stylo","Tes boucles d'oreilles","Tes sous-vêtements","Ta cuisine","Tes écouteurs","Ta valise","Tes draps","Ta tasse","Ta doudoune","Tes ongles","Ton mascara","Ton voyage idéal","Ta serviette de bain","Ta gourde","Ton bijou","Ton crayon","Ton pansement","Ton téléphone","Ta boîte à bijoux","Ton vélo","Ton pyjama","Ton canapé","Tes lunettes de soleil","Ton rouge à lèvres","Ta bague","Ton parapluie","Ton écharpe","Ton agenda","Ton plaid","Ton collier","Ta bougie","Ton tapis de yoga","Ta montre","Ton bouquet de fleurs","Tes vêtements"];
+const palOf=c=>JEWEL.has(c)?METALS:COLORS;
+const SKIP='Peu importe';
 let ans={},i=0;
-try{const s=JSON.parse(localStorage.getItem('jeuCouleurs')||'{}');ans=s.ans||{};i=s.i||0}catch(e){}
-const save=()=>{try{localStorage.setItem('jeuCouleurs',JSON.stringify({ans,i}))}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem('jeuCouleurs2')||'{}');ans=s.ans||{};i=s.i||0}catch(e){}
+const save=()=>{try{localStorage.setItem('jeuCouleurs2',JSON.stringify({ans,i}))}catch(e){}};
 const $=id=>document.getElementById(id);
 const show=id=>['intro','quiz','end'].forEach(s=>$(s).hidden=s!==id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 $('stripe').innerHTML=COLORS.filter((c,k)=>k%3===0).map(c=>`<span style="background:${c.h}"></span>`).join('');
-$('pal').innerHTML=COLORS.map((c,k)=>`<button type="button" class="dot" data-k="${k}" style="background:${c.bg}" aria-label="${esc(c.n)}" title="${esc(c.n)}"></button>`).join('');
-let lock=false;
+let cur=[];
+function paint(){
+  const pal=palOf(CATS[i]);
+  document.querySelectorAll('#pal .dot').forEach(d=>d.classList.toggle('on',cur.includes(pal[+d.dataset.k].n)));
+  $('picked').textContent=cur.join(' · ');
+  $('next').disabled=cur.length===0;
+  $('next').textContent=i===CATS.length-1?'Terminer':'Suivant';
+}
 function q(){
   if(i>=CATS.length){end();return}
-  show('quiz');lock=false;
-  $('cat').textContent=CATS[i].charAt(0).toLowerCase()+CATS[i].slice(1);
+  show('quiz');
+  const c=CATS[i],pal=palOf(c),isM=pal===METALS;
+  $('cat').textContent=c.charAt(0).toLowerCase()+c.slice(1);
   $('count').textContent=(i+1)+' / '+CATS.length;
   $('bar').style.width=(i/CATS.length*100)+'%';
   $('back').disabled=i===0;
-  const a=ans[CATS[i]];
-  document.querySelectorAll('.dot').forEach(d=>d.classList.toggle('on',a!=null&&COLORS[+d.dataset.k].n===a));
-  $('name').textContent=a&&a!=='Peu importe'?a:'';
+  $('pal').className='pal'+(isM?' metal':'');
+  $('pal').innerHTML=pal.map((p,k)=>isM?`<div class="mw"><button type="button" class="dot" data-k="${k}" style="background:${p.bg}" aria-label="${esc(p.n)}"></button>${esc(p.n)}</div>`:`<button type="button" class="dot" data-k="${k}" style="background:${p.bg}" aria-label="${esc(p.n)}" title="${esc(p.n)}"></button>`).join('');
+  const a=ans[c];
+  cur=Array.isArray(a)?a.filter(x=>x!==SKIP):[];
+  paint();
   window.scrollTo(0,0);
 }
-function next(){i++;save();q()}
-$('pal').addEventListener('click',e=>{const d=e.target.closest('.dot');if(!d||lock)return;lock=true;const c=COLORS[+d.dataset.k];ans[CATS[i]]=c.n;document.querySelectorAll('.dot.on').forEach(x=>x.classList.remove('on'));d.classList.add('on');$('name').textContent=c.n;setTimeout(next,280)});
-$('skip').onclick=()=>{ans[CATS[i]]='Peu importe';next()};
+$('pal').addEventListener('click',e=>{const d=e.target.closest('.dot');if(!d)return;const n=palOf(CATS[i])[+d.dataset.k].n;cur=cur.includes(n)?cur.filter(x=>x!==n):[...cur,n];paint()});
+$('next').onclick=()=>{if(!cur.length)return;ans[CATS[i]]=cur.slice();i++;save();q()};
+$('skip').onclick=()=>{ans[CATS[i]]=[SKIP];i++;save();q()};
 $('back').onclick=()=>{if(i>0){i--;save();q()}};
 $('start').onclick=()=>{q()};
 $('redo').onclick=()=>{i=0;save();q()};
-const text=()=>'Jeu des couleurs\n'+CATS.map(c=>c+' : '+(ans[c]||'-')).join('\n');
+const list=c=>(ans[c]&&ans[c].length?ans[c]:['-']);
+const text=()=>'Jeu des couleurs\n'+CATS.map(c=>c+' : '+list(c).join(', ')).join('\n');
 function end(){
   show('end');save();
-  $('sum').innerHTML=CATS.map(c=>{const col=COLORS.find(x=>x.n===ans[c]);return `<li><i style="background:${col?col.bg:'transparent'}"></i><span>${esc(c)}</span><b>${esc(ans[c]||'-')}</b></li>`}).join('');
+  $('sum').innerHTML=CATS.map(c=>{const pal=palOf(c);const sw=list(c).map(n=>pal.find(x=>x.n===n)).filter(Boolean).map(p=>`<i style="background:${p.bg}"></i>`).join('');return `<li><span class="sw">${sw}</span><span>${esc(c)}</span><b>${esc(list(c).join(', '))}</b></li>`}).join('');
   $('wa').href='https://wa.me/?text='+encodeURIComponent(text());
 }
 $('send').onclick=async()=>{
