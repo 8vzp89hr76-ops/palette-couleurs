@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palette de couleurs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a playful colour pick
+   IDEA a paint-chip fan deck: big flat swatches grouped by hue
+   PICTURE a full-width stripe of every colour, then the chips
+   COLOUR white ground, near-black ink, the swatches bring the rest
+   TYPE Fraunces + Inter
+   LAYOUT title, colour stripe, family filters, chip grid; phone: same order, 3 columns */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#151515,#f0f0f0);--mute:light-dark(#62625f,#a8a8a4);--line:light-dark(#e4e4e0,#2c2c2a);--card:light-dark(#ffffff,#1c1c1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:600 clamp(36px,5.5vw,56px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0}
+.lede{color:var(--mute);margin:.5em 0 0;max-width:56ch}
+.stripe{display:flex;height:clamp(90px,14vw,150px)}
+.stripe button{flex:1 1 0;border:0;padding:0;cursor:pointer;transition:flex-grow .2s}
+.stripe button:hover,.stripe button:focus-visible{flex-grow:3}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;padding-block:12px}
+.chip{font:500 14px Inter,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;display:inline-flex;gap:7px;align-items:center}
+.chip i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+h2{font:600 26px/1.1 Fraunces,Georgia,serif;margin:28px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sw{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit;position:relative}
+.sw .col{height:120px;border-bottom:1px solid var(--line)}
+.sw .txt{padding:10px 12px 12px}
+.sw b{display:block;font-weight:600;font-size:15px;line-height:1.25}
+.sw small{font:12px ui-monospace,monospace;color:var(--mute)}
+.sw .h{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center;color:#9a9a96}
+.sw .h svg{width:18px;height:18px}
+.sw[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.sw[aria-pressed=true] .h{background:#e0245e;color:#fff}
+.choice{position:sticky;bottom:0;background:var(--ink);color:var(--bg);padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.choice strong{font:600 19px Fraunces,Georgia,serif}
+.picks{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.pick{display:inline-flex;align-items:center;gap:6px;font-size:13px;border:1px solid color-mix(in srgb,var(--bg) 30%,transparent);border-radius:999px;padding:4px 10px 4px 4px}
+.pick i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(255,255,255,.4)}
+.choice button{font:500 14px Inter,sans-serif;background:transparent;color:var(--bg);border:1px solid color-mix(in srgb,var(--bg) 40%,transparent);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
+@media(max-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sw .col{height:80px}.sw .txt{padding:8px}.sw b{font-size:13px}.sw small{display:none}}
+@media(prefers-reduced-motion:reduce){.stripe button{transition:none}}
+</style>
+
+<section class="band"><div class="wrap">
+  <h1>Choisis tes couleurs</h1>
+  <p class="lede">Clique sur les couleurs qui te plaisent le plus. Ta sélection s'affiche en bas de la page.</p>
+</div></section>
+
+<div class="stripe" id="stripe" aria-label="Toutes les couleurs"></div>
+
+<div class="bar"><div class="wrap band" style="padding-block:12px" id="filters"></div></div>
+
+<section class="band" style="padding-top:8px"><div class="wrap" id="groups"></div></section>
+
+<div class="choice" id="choice" hidden>
+  <strong>Mes préférées</strong><div class="picks" id="picks"></div><button type="button" id="clear">Tout effacer</button>
+</div>
+
+<script>
+{
+const FAMS=["Rose","Violet","Bleu","Vert","Jaune","Orange","Rouge","Marron","Noir & gris","Blanc & beige","Multicolore"];
+const FAMHEX={"Rose":"#f2a8c4","Violet":"#a894d9","Bleu":"#3f86c6","Vert":"#8fbf95","Jaune":"#e6df5a","Orange":"#f3913a","Rouge":"#e5484d","Marron":"#7b5a46","Noir & gris":"#555","Blanc & beige":"#efe9dc","Multicolore":"conic-gradient(#f3913a,#3f86c6,#8fbf95,#f2a8c4,#f3913a)"};
+const C=[
+["Rose","Rose Quartz","#f0d6d2"],["Rose","Rose Quartz dégradé","#f3d9d3",1],["Rose","Tea Rose","#efd5d2"],["Rose","Cherry Blossom","#fad6e9"],["Rose","Conch","#f4d5cb"],["Rose","Peach Whip","#f2c7b4"],["Rose","Violet Blossom","#f532b1"],["Rose","Violet Blossom dégradé","#f94fcb",1],
+["Violet","Lilac","#c9a6d6"],["Violet","Hydrangea","#95a8d9"],["Violet","Hydrangea dégradé","#abb5e7",1],["Violet","Hydrangea brillant","#a5b9ec"],["Violet","Wisteria","#6c4f7a"],
+["Bleu","Dreamscape","#d1e4f3"],["Bleu","Cornflower","#a9d2f9"],["Bleu","Dew Drop","#c3cde6"],["Bleu","Indigo dégradé","#8cadca",1],["Bleu","Indigo","#6c95b5"],["Bleu","Indigo brillant","#7791ab"],["Bleu","Blue Corn","#5b7fb8"],["Bleu","Blue Dream","#4f7fc9"],["Bleu","Iris","#496cb0"],["Bleu","Azure","#0294e7"],["Bleu","Marina","#2f6577"],["Bleu","Twilight","#2c3a52"],["Bleu","Star Shine","#2d3060"],
+["Vert","Mist","#cfd9d0"],["Vert","Pistachio","#b1d4b2"],["Vert","Pistachio brillant","#adceae"],["Vert","Shale","#8fae9f"],["Vert","Dried Pine","#666d57"],["Vert","Coastal Teal","#1f6468"],
+["Jaune","Pomelo","#ede6a0"],["Jaune","Neon Yellow","#e2ee1f"],
+["Orange","Apricot","#efcab4"],["Orange","Goldenrod Coral","#fe872d"],["Orange","Goldenrod dégradé","#f07009",1],["Orange","Neon Orange","#ff5a1a"],
+["Rouge","Hot Coral","#fe6d6c"],["Rouge","Hot Coral dégradé","#f65353",1],["Rouge","Garnet","#4a1015"],
+["Marron","Polished Rose Gold","#906654"],["Marron","Espresso","#8f6a54"],["Marron","Coffee","#522c2e"],
+["Noir & gris","Ash dégradé","#d0ced2",1],["Noir & gris","Ash","#b2b1ae"],["Noir & gris","Gunmetal","#4a4744"],["Noir & gris","Damask","#32312f"],["Noir & gris","Black dégradé","#2c2e30",1],["Noir & gris","Black","#161616"],
+["Blanc & beige","Cream brillant","#f5f2e6"],["Blanc & beige","Cream","#e8e6da"],["Blanc & beige","Frost dégradé","#e3ebee",1],["Blanc & beige","Frost","#dfe3e5"],["Blanc & beige","Courtside Cream","#eae6d8"],["Blanc & beige","Cream dégradé","#f0e7d8",1],
+["Multicolore","Resort Floral","#f0b98c"]
+].map(([fam,name,hex,fade])=>({fam,name,hex,key:name,bg:fade?`linear-gradient(${hex},#ffffff)`:hex}));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const heart='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 3 5 6.5 5c2 0 3.6 1.1 5.5 3.2C13.9 6.1 15.5 5 17.5 5 21 5 23.1 8.5 21.6 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>';
+let favs=[];try{favs=JSON.parse(localStorage.getItem('palettePrefs')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('palettePrefs',JSON.stringify(favs))}catch(e){}};
+let fam='Toutes';
+const $=id=>document.getElementById(id);
+$('stripe').innerHTML=C.map(c=>`<button type="button" data-k="${esc(c.key)}" style="background:${c.bg}" title="${esc(c.name)}" aria-label="${esc(c.name)}"></button>`).join('');
+$('stripe').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(fam!=='Toutes'){fam='Toutes';render()}const t=document.querySelector(`.sw[data-k="${CSS.escape(b.dataset.k)}"]`);t&&t.scrollIntoView({behavior:'smooth',block:'center'})});
+$('filters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;fam=b.dataset.f;render()});
+$('groups').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;const k=b.dataset.k;favs=favs.includes(k)?favs.filter(x=>x!==k):[...favs,k];save();render()});
+$('clear').onclick=()=>{favs=[];save();render()};
+function render(){
+$('filters').innerHTML=['Toutes',...FAMS].map(f=>`<button type="button" class="chip" data-f="${f}" aria-pressed="${f===fam}">${FAMHEX[f]?`<i style="background:${FAMHEX[f]}"></i>`:''}${f}</button>`).join('');
+$('groups').innerHTML=FAMS.filter(f=>fam==='Toutes'||f===fam).map(f=>`<h2>${f}</h2><div class="grid">${C.filter(c=>c.fam===f).map(c=>{const on=favs.includes(c.key);return `<button type="button" class="sw" data-k="${esc(c.key)}" aria-pressed="${on}"><div class="col" style="background:${c.bg}"></div><span class="h">${heart}</span><div class="txt"><b>${esc(c.name)}</b><small>${c.hex}</small></div></button>`}).join('')}</div>`).join('');
+const sel=C.filter(c=>favs.includes(c.key));
+$('choice').hidden=sel.length===0;
+$('picks').innerHTML=sel.map(c=>`<span class="pick"><i style="background:${c.bg}"></i>${esc(c.name)}</span>`).join('');
+}
+render();
+}
+</script>
+
+</html>
