@@ -46,6 +46,9 @@ h2{font:600 26px/1.1 Fraunces,Georgia,serif;margin:28px 0 12px}
 .pick{display:inline-flex;align-items:center;gap:6px;font-size:13px;border:1px solid color-mix(in srgb,var(--bg) 30%,transparent);border-radius:999px;padding:4px 10px 4px 4px}
 .pick i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(255,255,255,.4)}
 .choice button{font:500 14px Inter,sans-serif;background:transparent;color:var(--bg);border:1px solid color-mix(in srgb,var(--bg) 40%,transparent);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
+.choice .send{background:#e0245e;border-color:#e0245e;color:#fff;font:600 14px Inter,sans-serif;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+#msg{font-size:13px;width:100%}
+#msg:empty{display:none}
 @media(max-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sw .col{height:80px}.sw .txt{padding:8px}.sw b{font-size:13px}.sw small{display:none}}
 @media(prefers-reduced-motion:reduce){.stripe button{transition:none}}
 </style>
@@ -62,7 +65,7 @@ h2{font:600 26px/1.1 Fraunces,Georgia,serif;margin:28px 0 12px}
 <section class="band" style="padding-top:8px"><div class="wrap" id="groups"></div></section>
 
 <div class="choice" id="choice" hidden>
-  <strong>Mes préférées</strong><div class="picks" id="picks"></div><button type="button" id="clear">Tout effacer</button>
+  <strong>Mes préférées</strong><div class="picks" id="picks"></div><button type="button" id="send" class="send">Envoyer mes choix</button><a id="wa" class="send" target="_blank" rel="noopener">WhatsApp</a><button type="button" id="clear">Tout effacer</button><span id="msg" role="status"></span>
 </div>
 
 <script>
@@ -93,11 +96,14 @@ $('stripe').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 $('filters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;fam=b.dataset.f;render()});
 $('groups').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;const k=b.dataset.k;favs=favs.includes(k)?favs.filter(x=>x!==k):[...favs,k];save();render()});
 $('clear').onclick=()=>{favs=[];save();render()};
+const txt=()=>'Mes couleurs préférées : '+C.filter(c=>favs.includes(c.key)).map(c=>c.name).join(', ');
+$('send').onclick=async()=>{const t=txt();try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(t);$('msg').textContent='Copié ! Colle le message dans une conversation.'}catch(e){$('msg').textContent=t}};
 function render(){
 $('filters').innerHTML=['Toutes',...FAMS].map(f=>`<button type="button" class="chip" data-f="${f}" aria-pressed="${f===fam}">${FAMHEX[f]?`<i style="background:${FAMHEX[f]}"></i>`:''}${f}</button>`).join('');
 $('groups').innerHTML=FAMS.filter(f=>fam==='Toutes'||f===fam).map(f=>`<h2>${f}</h2><div class="grid">${C.filter(c=>c.fam===f).map(c=>{const on=favs.includes(c.key);return `<button type="button" class="sw" data-k="${esc(c.key)}" aria-pressed="${on}"><div class="col" style="background:${c.bg}"></div><span class="h">${heart}</span><div class="txt"><b>${esc(c.name)}</b><small>${c.hex}</small></div></button>`}).join('')}</div>`).join('');
 const sel=C.filter(c=>favs.includes(c.key));
 $('choice').hidden=sel.length===0;
+$('wa').href='https://wa.me/?text='+encodeURIComponent(txt());
 $('picks').innerHTML=sel.map(c=>`<span class="pick"><i style="background:${c.bg}"></i>${esc(c.name)}</span>`).join('');
 }
 render();
