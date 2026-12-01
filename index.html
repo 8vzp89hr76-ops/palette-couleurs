@@ -2,112 +2,151 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Palette de couleurs</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le jeu des couleurs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday, a playful colour pick
-   IDEA a paint-chip fan deck: big flat swatches grouped by hue
-   PICTURE a full-width stripe of every colour, then the chips
-   COLOUR white ground, near-black ink, the swatches bring the rest
-   TYPE Fraunces + Inter
-   LAYOUT title, colour stripe, family filters, chip grid; phone: same order, 3 columns */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#151515,#f0f0f0);--mute:light-dark(#62625f,#a8a8a4);--line:light-dark(#e4e4e0,#2c2c2a);--card:light-dark(#ffffff,#1c1c1b)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--bg:#ffffff;--ink:#151515;--mute:#6a6a66;--line:#e6e6e2;--acc:#e0245e;--soft:#f6f5f2}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--ink:#f1f1ee;--mute:#a6a6a2;--line:#2c2c2a;--soft:#1d1d1c}}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
-.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-h1{font:600 clamp(36px,5.5vw,56px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0}
-.lede{color:var(--mute);margin:.5em 0 0;max-width:56ch}
-.stripe{display:flex;height:clamp(90px,14vw,150px)}
-.stripe button{flex:1 1 0;border:0;padding:0;cursor:pointer;transition:flex-grow .2s}
-.stripe button:hover,.stripe button:focus-visible{flex-grow:3}
-.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;padding-block:12px}
-.chip{font:500 14px Inter,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;display:inline-flex;gap:7px;align-items:center}
-.chip i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-h2{font:600 26px/1.1 Fraunces,Georgia,serif;margin:28px 0 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.sw{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit;position:relative}
-.sw .col{height:120px;border-bottom:1px solid var(--line)}
-.sw .txt{padding:10px 12px 12px}
-.sw b{display:block;font-weight:600;font-size:15px;line-height:1.25}
-.sw small{font:12px ui-monospace,monospace;color:var(--mute)}
-.sw .h{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center;color:#9a9a96}
-.sw .h svg{width:18px;height:18px}
-.sw[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
-.sw[aria-pressed=true] .h{background:#e0245e;color:#fff}
-.choice{position:sticky;bottom:0;background:var(--ink);color:var(--bg);padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.choice strong{font:600 19px Fraunces,Georgia,serif}
-.picks{display:flex;gap:6px;flex-wrap:wrap;flex:1}
-.pick{display:inline-flex;align-items:center;gap:6px;font-size:13px;border:1px solid color-mix(in srgb,var(--bg) 30%,transparent);border-radius:999px;padding:4px 10px 4px 4px}
-.pick i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(255,255,255,.4)}
-.choice button{font:500 14px Inter,sans-serif;background:transparent;color:var(--bg);border:1px solid color-mix(in srgb,var(--bg) 40%,transparent);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
-.choice .send{background:#e0245e;border-color:#e0245e;color:#fff;font:600 14px Inter,sans-serif;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-#msg{font-size:13px;width:100%}
-#msg:empty{display:none}
-@media(max-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sw .col{height:80px}.sw .txt{padding:8px}.sw b{font-size:13px}.sw small{display:none}}
-@media(prefers-reduced-motion:reduce){.stripe button{transition:none}}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+.app{max-width:720px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:0 max(16px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px,env(safe-area-inset-left))}
+.top{position:sticky;top:0;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 0 10px;z-index:3;display:flex;align-items:center;gap:12px}
+.top button{border:1px solid var(--line);background:var(--bg);border-radius:999px;min-width:44px;height:44px;cursor:pointer;font-size:20px}
+.top button:disabled{opacity:.3}
+.prog{flex:1;height:8px;background:var(--soft);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .25s}
+.count{font:600 14px Inter,sans-serif;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.q{padding:10px 0 6px}
+.q small{color:var(--mute);font-size:15px}
+.q h1{font:700 clamp(36px,10vw,60px)/1.02 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:2px 0 0}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;padding:14px 0}
+.dot{aspect-ratio:1;border-radius:50%;border:1px solid rgba(0,0,0,.12);cursor:pointer;padding:0;position:relative;transition:transform .12s}
+.dot:hover{transform:scale(1.08)}
+.dot:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.dot.on{transform:scale(1.12);box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
+.name{min-height:24px;font-weight:600;color:var(--mute)}
+.skip{align-self:flex-start;border:0;background:none;color:var(--mute);text-decoration:underline;padding:12px 0;cursor:pointer;min-height:44px}
+.screen{flex:1;display:flex;flex-direction:column}
+.hero{flex:1;display:flex;flex-direction:column;justify-content:center;padding:32px 0}
+.hero h1{font:700 clamp(44px,12vw,76px)/1 Fraunces,Georgia,serif;letter-spacing:-.025em;margin:0 0 14px}
+.hero p{font-size:18px;color:var(--mute);margin:0 0 26px;max-width:30ch}
+.stripe{display:flex;height:72px;border-radius:16px;overflow:hidden;margin:0 0 28px}
+.stripe span{flex:1}
+.big{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:16px 28px;font-weight:600;font-size:17px;cursor:pointer;min-height:54px;align-self:flex-start}
+.big.acc{background:var(--acc);color:#fff}
+.sum{list-style:none;padding:0;margin:8px 0 22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px 16px}
+.sum li{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.sum i{width:26px;height:26px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.12)}
+.sum span{flex:1}
+.sum b{font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-bottom:28px}
+.ghost{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:14px 20px;cursor:pointer;min-height:54px;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
+#status{font-weight:600;width:100%}
+[hidden]{display:none!important}
+@media(min-width:600px){.pal{grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:10px}}
+@media(prefers-reduced-motion:reduce){.dot,.prog i{transition:none}}
 </style>
+</head>
+<body>
+<div class="app">
 
-<section class="band"><div class="wrap">
-  <h1>Choisis tes couleurs</h1>
-  <p class="lede">Clique sur les couleurs qui te plaisent le plus. Ta sélection s'affiche en bas de la page.</p>
-</div></section>
+<section class="screen" id="intro">
+  <div class="hero">
+    <div class="stripe" id="stripe"></div>
+    <h1>Le jeu des couleurs</h1>
+    <p>Pour chaque objet, touche la couleur que tu choisirais. Une seule par objet, pas besoin de réfléchir longtemps : environ 2 minutes.</p>
+    <button class="big" id="start" type="button">C'est parti</button>
+  </div>
+</section>
 
-<div class="stripe" id="stripe" aria-label="Toutes les couleurs"></div>
+<section class="screen" id="quiz" hidden>
+  <div class="top">
+    <button type="button" id="back" aria-label="Question précédente">‹</button>
+    <div class="prog"><i id="bar"></i></div>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="q"><small>Quelle couleur pour…</small><h1 id="cat"></h1></div>
+  <div class="name" id="name" aria-live="polite"></div>
+  <div class="pal" id="pal" role="group" aria-label="Couleurs"></div>
+  <button class="skip" id="skip" type="button">Peu importe, question suivante</button>
+</section>
 
-<div class="bar"><div class="wrap band" style="padding-block:12px" id="filters"></div></div>
+<section class="screen" id="end" hidden>
+  <div class="hero" style="justify-content:flex-start">
+    <h1 style="font-size:clamp(40px,10vw,64px)">Merci !</h1>
+    <p>Dernière étape : appuie sur « Envoyer » pour partager tes réponses.</p>
+    <div class="row">
+      <button class="big acc" id="send" type="button">Envoyer</button>
+      <a class="ghost" id="wa" target="_blank" rel="noopener">Par WhatsApp</a>
+      <button class="ghost" id="redo" type="button">Modifier</button>
+      <span id="status" role="status"></span>
+    </div>
+    <ul class="sum" id="sum"></ul>
+  </div>
+</section>
 
-<section class="band" style="padding-top:8px"><div class="wrap" id="groups"></div></section>
-
-<div class="choice" id="choice" hidden>
-  <strong>Mes préférées</strong><div class="picks" id="picks"></div><button type="button" id="send" class="send">Envoyer mes choix</button><a id="wa" class="send" target="_blank" rel="noopener">WhatsApp</a><button type="button" id="clear">Tout effacer</button><span id="msg" role="status"></span>
 </div>
-
 <script>
 {
-const FAMS=["Rose","Violet","Bleu","Vert","Jaune","Orange","Rouge","Marron","Noir & gris","Blanc & beige","Multicolore"];
-const FAMHEX={"Rose":"#f2a8c4","Violet":"#a894d9","Bleu":"#3f86c6","Vert":"#8fbf95","Jaune":"#e6df5a","Orange":"#f3913a","Rouge":"#e5484d","Marron":"#7b5a46","Noir & gris":"#555","Blanc & beige":"#efe9dc","Multicolore":"conic-gradient(#f3913a,#3f86c6,#8fbf95,#f2a8c4,#f3913a)"};
-const C=[
-["Rose","Rose Quartz","#f0d6d2"],["Rose","Rose Quartz dégradé","#f3d9d3",1],["Rose","Tea Rose","#efd5d2"],["Rose","Cherry Blossom","#fad6e9"],["Rose","Conch","#f4d5cb"],["Rose","Peach Whip","#f2c7b4"],["Rose","Violet Blossom","#f532b1"],["Rose","Violet Blossom dégradé","#f94fcb",1],
-["Violet","Lilac","#c9a6d6"],["Violet","Hydrangea","#95a8d9"],["Violet","Hydrangea dégradé","#abb5e7",1],["Violet","Hydrangea brillant","#a5b9ec"],["Violet","Wisteria","#6c4f7a"],
-["Bleu","Dreamscape","#d1e4f3"],["Bleu","Cornflower","#a9d2f9"],["Bleu","Dew Drop","#c3cde6"],["Bleu","Indigo dégradé","#8cadca",1],["Bleu","Indigo","#6c95b5"],["Bleu","Indigo brillant","#7791ab"],["Bleu","Blue Corn","#5b7fb8"],["Bleu","Blue Dream","#4f7fc9"],["Bleu","Iris","#496cb0"],["Bleu","Azure","#0294e7"],["Bleu","Marina","#2f6577"],["Bleu","Twilight","#2c3a52"],["Bleu","Star Shine","#2d3060"],
-["Vert","Mist","#cfd9d0"],["Vert","Pistachio","#b1d4b2"],["Vert","Pistachio brillant","#adceae"],["Vert","Shale","#8fae9f"],["Vert","Dried Pine","#666d57"],["Vert","Coastal Teal","#1f6468"],
-["Jaune","Pomelo","#ede6a0"],["Jaune","Neon Yellow","#e2ee1f"],
-["Orange","Apricot","#efcab4"],["Orange","Goldenrod Coral","#fe872d"],["Orange","Goldenrod dégradé","#f07009",1],["Orange","Neon Orange","#ff5a1a"],
-["Rouge","Hot Coral","#fe6d6c"],["Rouge","Hot Coral dégradé","#f65353",1],["Rouge","Garnet","#4a1015"],
-["Marron","Polished Rose Gold","#906654"],["Marron","Espresso","#8f6a54"],["Marron","Coffee","#522c2e"],
-["Noir & gris","Ash dégradé","#d0ced2",1],["Noir & gris","Ash","#b2b1ae"],["Noir & gris","Gunmetal","#4a4744"],["Noir & gris","Damask","#32312f"],["Noir & gris","Black dégradé","#2c2e30",1],["Noir & gris","Black","#161616"],
-["Blanc & beige","Cream brillant","#f5f2e6"],["Blanc & beige","Cream","#e8e6da"],["Blanc & beige","Frost dégradé","#e3ebee",1],["Blanc & beige","Frost","#dfe3e5"],["Blanc & beige","Courtside Cream","#eae6d8"],["Blanc & beige","Cream dégradé","#f0e7d8",1],
-["Multicolore","Resort Floral","#f0b98c"]
-].map(([fam,name,hex,fade])=>({fam,name,hex,key:name,bg:fade?`linear-gradient(${hex},#ffffff)`:hex}));
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const heart='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 3 5 6.5 5c2 0 3.6 1.1 5.5 3.2C13.9 6.1 15.5 5 17.5 5 21 5 23.1 8.5 21.6 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>';
-let favs=[];try{favs=JSON.parse(localStorage.getItem('palettePrefs')||'[]')}catch(e){}
-const save=()=>{try{localStorage.setItem('palettePrefs',JSON.stringify(favs))}catch(e){}};
-let fam='Toutes';
+const TOPIC='palette-jrsipceltyx2';
+const COLORS=[
+["Rose Quartz","#f0d6d2"],["Rose Quartz dégradé","#f3d9d3",1],["Tea Rose","#efd5d2"],["Cherry Blossom","#fad6e9"],["Conch","#f4d5cb"],["Peach Whip","#f2c7b4"],["Violet Blossom","#f532b1"],["Violet Blossom dégradé","#f94fcb",1],
+["Lilac","#c9a6d6"],["Hydrangea","#95a8d9"],["Hydrangea dégradé","#abb5e7",1],["Hydrangea brillant","#a5b9ec"],["Wisteria","#6c4f7a"],
+["Dreamscape","#d1e4f3"],["Cornflower","#a9d2f9"],["Dew Drop","#c3cde6"],["Indigo dégradé","#8cadca",1],["Indigo","#6c95b5"],["Indigo brillant","#7791ab"],["Blue Corn","#5b7fb8"],["Blue Dream","#4f7fc9"],["Iris","#496cb0"],["Azure","#0294e7"],["Marina","#2f6577"],["Twilight","#2c3a52"],["Star Shine","#2d3060"],
+["Mist","#cfd9d0"],["Pistachio","#b1d4b2"],["Pistachio brillant","#adceae"],["Shale","#8fae9f"],["Dried Pine","#666d57"],["Coastal Teal","#1f6468"],
+["Pomelo","#ede6a0"],["Neon Yellow","#e2ee1f"],
+["Apricot","#efcab4"],["Goldenrod Coral","#fe872d"],["Goldenrod dégradé","#f07009",1],["Neon Orange","#ff5a1a"],
+["Hot Coral","#fe6d6c"],["Hot Coral dégradé","#f65353",1],["Garnet","#4a1015"],
+["Polished Rose Gold","#906654"],["Espresso","#8f6a54"],["Coffee","#522c2e"],
+["Ash dégradé","#d0ced2",1],["Ash","#b2b1ae"],["Gunmetal","#4a4744"],["Damask","#32312f"],["Black dégradé","#2c2e30",1],["Black","#161616"],
+["Cream brillant","#f5f2e6"],["Cream","#e8e6da"],["Frost dégradé","#e3ebee",1],["Frost","#dfe3e5"],["Courtside Cream","#eae6d8"],["Cream dégradé","#f0e7d8",1],
+["Resort Floral","#f0b98c"]
+].map(([n,h,f])=>({n,h,bg:f?`linear-gradient(${h},#ffffff)`:h}));
+const CATS=["Ta maison","Ta voiture","Tes chaussettes","Ton sac à main","Tes chaussures","Ton stylo","Tes boucles d'oreilles","Tes sous-vêtements","Ta cuisine","Tes écouteurs","Ta valise","Tes draps","Ta tasse","Ta doudoune","Tes ongles","Ton mascara","Ton voyage idéal","Ta serviette de bain","Ta gourde","Ton bijou","Ton crayon","Ton pansement","Ton téléphone","Ta boîte à bijoux","Ton vélo","Ton pyjama","Ton canapé","Tes lunettes de soleil","Ton rouge à lèvres","Ton parapluie","Ton écharpe","Ton agenda","Ton plaid","Ta bougie","Ton tapis de yoga","Ta montre","Ton bouquet de fleurs","Tes vêtements"];
+let ans={},i=0;
+try{const s=JSON.parse(localStorage.getItem('jeuCouleurs')||'{}');ans=s.ans||{};i=s.i||0}catch(e){}
+const save=()=>{try{localStorage.setItem('jeuCouleurs',JSON.stringify({ans,i}))}catch(e){}};
 const $=id=>document.getElementById(id);
-$('stripe').innerHTML=C.map(c=>`<button type="button" data-k="${esc(c.key)}" style="background:${c.bg}" title="${esc(c.name)}" aria-label="${esc(c.name)}"></button>`).join('');
-$('stripe').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(fam!=='Toutes'){fam='Toutes';render()}const t=document.querySelector(`.sw[data-k="${CSS.escape(b.dataset.k)}"]`);t&&t.scrollIntoView({behavior:'smooth',block:'center'})});
-$('filters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;fam=b.dataset.f;render()});
-$('groups').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;const k=b.dataset.k;favs=favs.includes(k)?favs.filter(x=>x!==k):[...favs,k];save();render()});
-$('clear').onclick=()=>{favs=[];save();render()};
-const txt=()=>'Mes couleurs préférées : '+C.filter(c=>favs.includes(c.key)).map(c=>c.name).join(', ');
-$('send').onclick=async()=>{const t=txt();try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(t);$('msg').textContent='Copié ! Colle le message dans une conversation.'}catch(e){$('msg').textContent=t}};
-function render(){
-$('filters').innerHTML=['Toutes',...FAMS].map(f=>`<button type="button" class="chip" data-f="${f}" aria-pressed="${f===fam}">${FAMHEX[f]?`<i style="background:${FAMHEX[f]}"></i>`:''}${f}</button>`).join('');
-$('groups').innerHTML=FAMS.filter(f=>fam==='Toutes'||f===fam).map(f=>`<h2>${f}</h2><div class="grid">${C.filter(c=>c.fam===f).map(c=>{const on=favs.includes(c.key);return `<button type="button" class="sw" data-k="${esc(c.key)}" aria-pressed="${on}"><div class="col" style="background:${c.bg}"></div><span class="h">${heart}</span><div class="txt"><b>${esc(c.name)}</b><small>${c.hex}</small></div></button>`}).join('')}</div>`).join('');
-const sel=C.filter(c=>favs.includes(c.key));
-$('choice').hidden=sel.length===0;
-$('wa').href='https://wa.me/?text='+encodeURIComponent(txt());
-$('picks').innerHTML=sel.map(c=>`<span class="pick"><i style="background:${c.bg}"></i>${esc(c.name)}</span>`).join('');
+const show=id=>['intro','quiz','end'].forEach(s=>$(s).hidden=s!==id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+$('stripe').innerHTML=COLORS.filter((c,k)=>k%3===0).map(c=>`<span style="background:${c.h}"></span>`).join('');
+$('pal').innerHTML=COLORS.map((c,k)=>`<button type="button" class="dot" data-k="${k}" style="background:${c.bg}" aria-label="${esc(c.n)}" title="${esc(c.n)}"></button>`).join('');
+let lock=false;
+function q(){
+  if(i>=CATS.length){end();return}
+  show('quiz');lock=false;
+  $('cat').textContent=CATS[i].charAt(0).toLowerCase()+CATS[i].slice(1);
+  $('count').textContent=(i+1)+' / '+CATS.length;
+  $('bar').style.width=(i/CATS.length*100)+'%';
+  $('back').disabled=i===0;
+  const a=ans[CATS[i]];
+  document.querySelectorAll('.dot').forEach(d=>d.classList.toggle('on',a!=null&&COLORS[+d.dataset.k].n===a));
+  $('name').textContent=a&&a!=='Peu importe'?a:'';
+  window.scrollTo(0,0);
 }
-render();
+function next(){i++;save();q()}
+$('pal').addEventListener('click',e=>{const d=e.target.closest('.dot');if(!d||lock)return;lock=true;const c=COLORS[+d.dataset.k];ans[CATS[i]]=c.n;document.querySelectorAll('.dot.on').forEach(x=>x.classList.remove('on'));d.classList.add('on');$('name').textContent=c.n;setTimeout(next,280)});
+$('skip').onclick=()=>{ans[CATS[i]]='Peu importe';next()};
+$('back').onclick=()=>{if(i>0){i--;save();q()}};
+$('start').onclick=()=>{q()};
+$('redo').onclick=()=>{i=0;save();q()};
+const text=()=>'Jeu des couleurs\n'+CATS.map(c=>c+' : '+(ans[c]||'-')).join('\n');
+function end(){
+  show('end');save();
+  $('sum').innerHTML=CATS.map(c=>{const col=COLORS.find(x=>x.n===ans[c]);return `<li><i style="background:${col?col.bg:'transparent'}"></i><span>${esc(c)}</span><b>${esc(ans[c]||'-')}</b></li>`}).join('');
+  $('wa').href='https://wa.me/?text='+encodeURIComponent(text());
+}
+$('send').onclick=async()=>{
+  $('status').textContent='Envoi…';$('send').disabled=true;
+  try{const r=await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:text(),headers:{'Title':'Jeu des couleurs - reponses'}});if(!r.ok)throw 0;$('status').textContent='Envoyé, merci !'}
+  catch(e){$('status').textContent="L'envoi n'a pas marché. Utilise le bouton WhatsApp.";$('send').disabled=false}
+};
+if(i>0&&i<CATS.length){q()}else if(i>=CATS.length){end()}
 }
 </script>
-
+</body>
 </html>
